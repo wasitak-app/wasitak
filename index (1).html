@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E7C7B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>وفر</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F7F7;--card:#fff;--ink:#14263A;--mute:#5E7080;--line:#DCE5E8;--brand:#0E7C7B;--bi:#fff;--gold:#F2A900;--gb:#FFF3D1}
+@media (prefers-color-scheme:dark){:root{--bg:#0D1A26;--card:#152738;--ink:#E8F0F3;--mute:#9DB0BD;--line:#25394A;--brand:#2BB5B2;--bi:#08222A;--gold:#F2B72E;--gb:#3A3118;color-scheme:dark}}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.app{max-width:560px;margin:0 auto;padding-bottom:88px}
+header{position:sticky;top:env(safe-area-inset-top,0);z-index:5;background:var(--brand);color:var(--bi);padding:12px 16px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:26px;margin:0 0 8px}
+.logo i{width:30px;height:30px;border-radius:9px 9px 9px 2px;background:var(--gold);display:grid;place-items:center;font-style:normal;font-size:17px;color:#14263A}
+.search{display:flex;gap:8px}.search input{flex:1;min-width:0;border:0;border-radius:12px;padding:11px 14px;background:var(--card)}.search select{border:0;border-radius:12px;padding:0 8px;background:var(--card)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 4px;scrollbar-width:none}
+.cat{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:72px;padding:10px 6px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);font-size:13px;font-weight:500}.cat span{font-size:24px}
+.cat[aria-pressed=true]{border-color:var(--brand);background:var(--brand);color:var(--bi)}
+h2{font-size:18px;margin:18px 16px 8px}
+.list{display:grid;gap:12px;padding:0 16px}
+.ad{display:flex;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+.ad.pro{border-color:var(--gold);background:linear-gradient(var(--gb),var(--card) 70%)}.ad.sold{opacity:.55}
+.open{all:unset;display:flex;gap:12px;flex:1;cursor:pointer;min-width:0}
+.pic{flex:none;width:96px;height:96px;border-radius:12px;display:grid;place-items:center;font-size:40px;background:var(--line);overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover}
+.t{font-weight:700;margin:0;line-height:1.35}.price{color:var(--brand);font-weight:800;font-size:17px}.meta{color:var(--mute);font-size:13px}
+.tag{background:var(--gold);color:#14263A;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;margin-inline-start:6px}.tag.gray{background:var(--mute);color:#fff}
+.badge{display:inline-block;background:var(--gb);border:1px solid var(--gold);border-radius:6px;font-size:12px;font-weight:700;padding:0 7px}
+.fav{border:0;background:none;font-size:22px;align-self:flex-start}
+.empty{margin:30px 16px;text-align:center;color:var(--mute)}
+nav{position:fixed;bottom:0;inset-inline:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+nav div{max-width:560px;margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+nav button{border:0;background:none;padding:8px 0 6px;font-size:12px;color:var(--mute);display:flex;flex-direction:column;align-items:center}nav button span{font-size:22px}
+nav button[aria-current=page]{color:var(--brand);font-weight:700}
+.bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:none;align-items:flex-end;justify-content:center}.bg.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0))}
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}.gal img{flex:none;width:100%;height:210px;object-fit:cover;border-radius:14px;scroll-snap-align:center}
+.big{height:150px;border-radius:14px;background:var(--line);display:grid;place-items:center;font-size:64px}
+.sheet h3{font-size:21px;margin:12px 0 2px}
+.row{display:flex;gap:8px;margin-top:12px}
+.btn{flex:1;border:0;border-radius:12px;padding:12px;font-weight:700;background:var(--brand);color:var(--bi);text-align:center;text-decoration:none;display:block}
+.btn.wa{background:#1FA855;color:#fff}.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.6}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:12px}
+.fee{background:var(--gb);border:1px solid var(--gold);border-radius:12px;padding:10px 12px;font-size:14px;margin:0 16px 10px}
+form{display:grid;gap:12px;padding:0 16px}label{display:grid;gap:4px;font-weight:700;font-size:14px}
+label input,label select,label textarea{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.note{margin:0 16px 10px;color:var(--mute);font-size:13px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 16px 12px}.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px;font-weight:700}.seg button[aria-pressed=true]{background:var(--brand);color:var(--bi);border-color:var(--brand)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}.th{position:relative;width:76px;height:76px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}.th img{width:100%;height:100%;object-fit:cover}
+.th button{position:absolute;top:3px;inset-inline-start:3px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff}
+.add{width:76px;height:76px;border-radius:12px;border:2px dashed var(--brand);background:var(--card);color:var(--brand);font-size:12px;font-weight:700}
+.link{background:none;border:0;color:var(--brand);font-weight:700;text-decoration:underline;padding:0}
+.doc{padding:0 16px}.doc h3{font-size:16px;margin:18px 0 4px}.doc p{margin:0;color:var(--mute);font-size:14px;line-height:1.9}.foot{text-align:center;padding:26px 16px 0;color:var(--mute);font-size:13px}.doc a,.foot a{color:var(--brand);font-weight:700}
+.toast{position:fixed;bottom:96px;inset-inline:16px;max-width:420px;margin:0 auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;text-align:center;z-index:30;display:none}.toast.on{display:block}
+</style>
+</head>
+<body>
+<div class="app">
+<header><p class="logo"><i>🤝</i>وفر</p>
+<div class="search" id="sb"><input id="q" type="search" placeholder="ابحث عن سيارة، جوال، شقة…" aria-label="بحث"><select id="city" aria-label="المدينة"></select></div>
+<div class="search" id="sb2" style="margin-top:8px"><select id="sort" aria-label="الترتيب"><option value="new">الأحدث</option><option value="asc">السعر: الأقل أولاً</option><option value="desc">السعر: الأعلى أولاً</option></select><input id="pmin" type="number" min="0" inputmode="numeric" placeholder="من ر.س" aria-label="السعر من"><input id="pmax" type="number" min="0" inputmode="numeric" placeholder="إلى ر.س" aria-label="السعر إلى"></div></header>
+<main id="view"></main>
+<footer class="foot"><button class="link" data-go="terms">الشروط</button> · <button class="link" data-go="privacy">الخصوصية</button> · <button class="link" data-go="contact">تواصل معنا</button></footer>
+</div>
+<nav><div>
+<button data-go="home" aria-current="page"><span>🏠</span>الرئيسية</button>
+<button data-go="post"><span>➕</span>أضف إعلان</button>
+<button data-go="favs"><span>❤️</span>المفضلة</button>
+<button data-go="acct"><span>👤</span>حسابي</button>
+<button data-go="admin" id="navAdmin" style="display:none"><span>🛠️</span>الإدارة</button>
+</div></nav>
+<div class="bg" id="bg"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.75.0/dist/umd/supabase.js"></script>
+<script>
+/* ====== إعدادات (غيّر الآيبان واسم البنك) ====== */
+var CFG={url:"https://ndqlhierkjmebvsxhxoo.supabase.co",key:"sb_publishable_7idORT2hnpRCGF_0vICIOg_tZ30DWdS",iban:"SA88 8020 7767 5662 2212 1012",bank:"يورباي (UrPay)",owner:"عبدالله أحمد عايد"};
+var sb=supabase.createClient(CFG.url,CFG.key);
+var CATS=[["all","الكل","🔎"],["cars","سيارات","🚗"],["realestate","عقار","🏘️"],["phones","جوالات","📱"],["furniture","أثاث","🛋️"],["electronics","أجهزة","💻"],["other","أخرى","📦"]];
+var CITIES=["كل المدن","الرياض","جدة","الدمام","مكة","المدينة","أبها","تبوك"];
+var S={tab:"home",cat:"all",q:"",sort:"new",pmin:"",pmax:"",city:"كل المدن",user:null,prof:null,ads:[],favAds:[],mine:[],comms:[],sel:{},favs:{},byId:{},pics:[],type:"person",mode:"login"};
+var $=function(s){return document.querySelector(s)};
+var fmt=function(n){return Number(n).toLocaleString("ar-SA")+" ر.س"};
+function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
+function toast(m){var t=$("#toast");t.textContent=m;t.className="toast on";clearTimeout(toast.h);toast.h=setTimeout(function(){t.className="toast"},3200)}
+function ico(k){var c=CATS.filter(function(x){return x[0]===k})[0];return c?c[2]:"📦"}
+function catName(k){var c=CATS.filter(function(x){return x[0]===k})[0];return c?c[1]:""}
+function cache(l){l.forEach(function(a){S.byId[a.id]=a})}
+function opts(l){return l.map(function(c){return "<option>"+c+"</option>"}).join("")}
+function msg(e){return e&&e.message?e.message:"خطأ غير معروف"}
+
+/* ====== تحميل البيانات ====== */
+async function sellersFor(l){var ids=l.map(function(a){return a.user_id}).filter(function(v,i,a){return a.indexOf(v)===i&&!S.sel[v]});if(!ids.length)return;var r=await sb.from("public_sellers").select("*").in("id",ids);(r.data||[]).forEach(function(s){S.sel[s.id]=s})}
+async function loadAds(){
+  var q=sb.from("ads").select("*").in("status",["active","sold"]);
+  if(S.sort==="asc")q=q.order("price",{ascending:true});else if(S.sort==="desc")q=q.order("price",{ascending:false});else q=q.order("is_featured",{ascending:false}).order("created_at",{ascending:false});
+  if(S.pmin!=="")q=q.gte("price",+S.pmin);
+  if(S.pmax!=="")q=q.lte("price",+S.pmax);
+  q=q.limit(60);
+  if(S.cat!=="all")q=q.eq("category",S.cat);
+  if(S.city!=="كل المدن")q=q.eq("city",S.city);
+  if(S.q)q=q.ilike("title","%"+S.q.replace(/[%,]/g," ")+"%");
+  var r=await q;if(r.error){toast("تعذر تحميل الإعلانات: "+msg(r.error));S.ads=[]}else S.ads=r.data;
+  await sellersFor(S.ads);cache(S.ads);render();
+}
+async function loadFavAds(){var ids=Object.keys(S.favs);if(!ids.length){S.favAds=[];return}var r=await sb.from("ads").select("*").in("id",ids);S.favAds=r.data||[];await sellersFor(S.favAds);cache(S.favAds)}
+async function loadAcct(){if(!S.user)return;var a=await sb.from("ads").select("*").eq("user_id",S.user.id).order("created_at",{ascending:false});S.mine=a.data||[];cache(S.mine);var c=await sb.from("commissions").select("*").order("created_at",{ascending:false});S.comms=c.data||[]}
+async function loadUser(){
+  var r=await sb.auth.getSession();S.user=r.data.session?r.data.session.user:null;S.prof=null;S.favs={};
+  if(!S.user)return;
+  var p=await sb.from("profiles").select("*").eq("id",S.user.id).maybeSingle();S.prof=p.data;
+  if(!S.prof){var m=S.user.user_metadata||{};
+    var ins=await sb.from("profiles").insert({id:S.user.id,account_type:m.account_type||"person",name:m.name||null,store_name:m.store_name||null,cr_number:m.cr_number||null,phone:m.phone||null,city:m.city||null});
+    if(ins.error)toast("تعذر إنشاء الملف: "+msg(ins.error));
+    else S.prof=(await sb.from("profiles").select("*").eq("id",S.user.id).maybeSingle()).data}
+  var f=await sb.from("favorites").select("ad_id");(f.data||[]).forEach(function(x){S.favs[x.ad_id]=1});
+}
+
+/* ====== العرض ====== */
+function card(a){
+  var s=S.sel[a.user_id]||{},im=a.images&&a.images[0],sold=a.status==="sold";
+  return '<div class="ad'+(a.is_featured?" pro":"")+(sold?" sold":"")+'"><button class="open" data-open="'+a.id+'"><div class="pic">'+(im?'<img src="'+esc(im)+'" alt="">':ico(a.category))+'</div><div><p class="t">'+esc(a.title)+(sold?'<span class="tag gray">تم البيع</span>':a.is_featured?'<span class="tag">مميز</span>':"")+'</p><div class="price">'+fmt(a.price)+'</div><div class="meta">'+esc(a.city)+" · "+catName(a.category)+(s.account_type==="merchant"?" · 🏪 "+esc(s.display_name):"")+'</div></div></button><button class="fav" data-fav="'+a.id+'" aria-label="المفضلة">'+(S.favs[a.id]?"❤️":"🤍")+"</button></div>";
+}
+function home(){
+  var h='<div class="cats">'+CATS.map(function(c){return '<button class="cat" data-cat="'+c[0]+'" aria-pressed="'+(S.cat===c[0])+'"><span>'+c[2]+"</span>"+c[1]+"</button>"}).join("")+"</div><h2>أحدث الإعلانات</h2>";
+  return h+(S.ads.length?'<div class="list">'+S.ads.map(card).join("")+"</div>":'<p class="empty">ما فيه إعلانات تطابق بحثك. كن أول من ينشر!</p>');
+}
+function favsView(){var l=S.favAds.filter(function(a){return S.favs[a.id]});return "<h2>المفضلة</h2>"+(l.length?'<div class="list">'+l.map(card).join("")+"</div>":'<p class="empty">ما أضفت أي إعلان للمفضلة.</p>')}
+function authBox(){
+  var su=S.mode==="signup",m=S.type==="merchant";
+  return (su?'<div class="seg"><button type="button" data-type="person" aria-pressed="'+!m+'">👤 فرد</button><button type="button" data-type="merchant" aria-pressed="'+m+'">🏪 تاجر</button></div>':"")+
+  '<form id="af">'+(su?(m?'<label>اسم المحل<input name="store" required maxlength="50"></label><label>رقم السجل التجاري<input name="cr" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 أرقام"></label>':'<label>الاسم<input name="name" required maxlength="40"></label>')+
+  '<div class="two"><label>الجوال<input name="ph" type="tel" required inputmode="tel" pattern="05[0-9]{8}" maxlength="10" placeholder="05xxxxxxxx"></label><label>المدينة<select name="city">'+opts(CITIES.slice(1))+"</select></label></div>":"")+
+  '<label>الإيميل<input name="email" type="email" required autocomplete="email"></label><label>كلمة المرور<input name="pw" type="password" required minlength="6" autocomplete="'+(su?"new-password":"current-password")+'"></label>'+
+  (su&&m?'<p class="note" style="margin:0">يراجع فريق وفر السجل التجاري قبل ظهور شارة «تاجر موثق».</p>':"")+
+  '<button class="btn" type="submit">'+(su?"إنشاء الحساب":"تسجيل الدخول")+'</button><p class="note" style="margin:0;text-align:center">'+(su?'عندك حساب؟ <button type="button" class="link" data-mode="login">سجّل دخول</button>':'جديد؟ <button type="button" class="link" data-mode="signup">أنشئ حساب</button>')+"</p></form>";
+}
+function post(){
+  if(!S.user)return '<h2>أضف إعلانك</h2><p class="note">سجّل دخولك أول عشان تنشر إعلان، كفرد أو كتاجر.</p>'+authBox();
+  return '<h2>أضف إعلانك</h2><div class="fee">💰 عمولة وفر 1% من سعر البيع، وتُدفع بالتحويل البنكي بعد إتمام البيع فقط. النشر مجاني.</div><form id="pf"><label>عنوان الإعلان<input name="t" required maxlength="70"></label>'+
+  '<div class="two"><label>القسم<select name="c">'+CATS.slice(1).map(function(c){return '<option value="'+c[0]+'">'+c[1]+"</option>"}).join("")+'</select></label><label>المدينة<select name="city">'+opts(CITIES.slice(1))+"</select></label></div>"+
+  '<div class="two"><label>السعر (ر.س)<input name="p" type="number" min="0" inputmode="numeric" required></label><label>جوال التواصل<input name="ph" type="tel" inputmode="tel" value="'+esc(S.prof&&S.prof.phone||"")+'"></label></div>'+
+  '<div><b style="font-size:14px">صور المنتج (حتى 5)</b><div class="thumbs" id="thumbs"></div><input id="file" type="file" accept="image/*" multiple hidden></div>'+
+  '<label>الوصف<textarea name="d" rows="4"></textarea></label><button class="btn" type="submit">انشر الإعلان</button></form>';
+}
+function stLabel(s){return s==="due"?"مستحقة":s==="transfer_sent"?"بانتظار التأكيد":"مدفوعة"}
+function acct(){
+  if(!S.user)return "<h2>حسابي</h2>"+authBox();
+  var p=S.prof||{},m=p.account_type==="merchant",nm=m?p.store_name:p.name,due=S.comms.filter(function(c){return c.status==="due"}).reduce(function(s,c){return s+Number(c.amount)},0);
+  return '<h2>حسابي</h2><div class="list"><div class="box" style="margin:0"><b>'+esc(nm||S.user.email)+'</b><br><span class="badge">'+(m?"تاجر · "+(p.cr_status==="verified"?"موثق ✓":p.cr_status==="rejected"?"السجل مرفوض":"قيد التوثيق"):"حساب فرد")+'</span><p class="meta" style="margin:6px 0 0">'+esc(S.user.email)+(p.phone?"<br>"+esc(p.phone):"")+(p.city?"<br>"+esc(p.city):"")+"</p></div>"+
+  '<div class="box" style="margin:0"><b>العمولات</b><br><span class="price">'+fmt(due)+'</span> <span class="meta">مستحقة</span>'+S.comms.map(function(c){return '<p class="meta" style="margin:4px 0 0">إعلان #'+c.ad_id+" · "+fmt(c.amount)+" · "+stLabel(c.status)+"</p>"}).join("")+(due>0?'<button class="btn" data-pay="1" style="margin-top:10px">ادفع العمولة بالتحويل</button>':"")+"</div></div>"+
+  "<h2>إعلاناتي</h2>"+(S.mine.length?'<div class="list">'+S.mine.map(card).join("")+"</div>":'<p class="empty">ما نشرت أي إعلان بعد.</p>')+'<div class="list" style="margin-top:16px"><button class="btn ghost" data-out="1">تسجيل خروج</button><button class="btn ghost" data-delask="1" style="margin-top:10px;color:#C0392B">حذف حسابي</button></div>';
+}
+/* ====== الشروط والخصوصية والتواصل وحذف الحساب ====== */
+var CONTACT={email:"lll2400.900@gmail.com",wa:"0562608685",owner:"عبدالله أحمد عايد",upd:"ديسمبر 2026"};
+function sec(t,p){return "<h3>"+t+"</h3><p>"+p+"</p>"}
+function docView(k){
+  var C=CONTACT;
+  if(k==="contact")return '<h2>تواصل معنا</h2><div class="doc"><div class="box" style="line-height:2">للشكاوى والاقتراحات وطلبات الدعم والإبلاغ عن المخالفات:<br>الإيميل: <a href="mailto:'+C.email+'">'+C.email+'</a><br>واتساب: <a href="https://wa.me/966'+C.wa.slice(1)+'" target="_blank" rel="noopener">'+C.wa+'</a><br>المالك: '+C.owner+'<br><span class="meta">نرد خلال يومي عمل.</span></div></div>';
+  if(k==="terms")return '<h2>شروط الاستخدام</h2><div class="doc"><p class="meta">آخر تحديث: '+C.upd+'</p>'+
+    sec("1. التعريف","وفر منصة إعلانات مبوبة تتيح للأفراد والتجار عرض السلع والخدمات والتواصل مع المشترين. وفر وسيط فقط، وليس طرفاً في عملية البيع، ولا يملك السلع المعروضة ولا يضمن جودتها أو صحة وصفها.")+
+    sec("2. الحساب","تسجّل بإيميل صحيح وبيانات صحيحة، وأنت مسؤول عن سرية كلمة المرور وعن كل نشاط يتم من حسابك. حساب التاجر يتطلب سجلاً تجارياً ساري المفعول، وتظهر شارة «تاجر موثق» بعد مراجعة السجل من الإدارة.")+
+    sec("3. الإعلانات","تلتزم بأن يكون إعلانك صادقاً ودقيقاً وأن تملك السلعة أو تملك حق عرضها، وأن تكون الصور لك أو مصرّحاً لك باستخدامها. يُمنع نشر ما يخالف الأنظمة المعمول بها، ومنها: المخدرات والأسلحة والسلع المسروقة أو المقلّدة والمحتوى المسيء أو المضلل أو الاحتيالي، والإعلانات المكررة. يحق للإدارة إخفاء أو حذف أي إعلان مخالف وإيقاف الحساب دون إشعار مسبق.")+
+    sec("4. العمولة","نشر الإعلان مجاني. عند إتمام البيع تضغط «تم البيع» فتُحتسب عمولة وفر بنسبة 1% من سعر البيع المعلن، وتُسدَّد بالتحويل البنكي إلى الحساب المعروض في صفحة الدفع، مع كتابة رمز العملية في ملاحظة التحويل. التحايل على العمولة، كإتمام البيع دون تسجيله، قد يؤدي إلى إيقاف الحساب والمطالبة بالمبلغ المستحق.")+
+    sec("5. التعامل بين الأطراف","تعاين السلعة وتتحقق منها قبل الدفع، ولا تحوّل مبالغ مقدماً لشخص لا تعرفه. أي اتفاق بين البائع والمشتري هو مسؤوليتهما، ولا تتحمل وفر أي نزاع أو خسارة تنتج عنه.")+
+    sec("6. الإبلاغ","يمكنك الإبلاغ عن أي إعلان مخالف من صفحة الإعلان، وتراجع الإدارة البلاغات وتتخذ الإجراء المناسب.")+
+    sec("7. إيقاف الخدمة والتعديل","نحتفظ بحق تعديل هذه الشروط أو تحديث الخدمة أو إيقافها، ويُعد استمرارك في الاستخدام بعد التعديل موافقة عليه.")+
+    sec("8. النظام المطبّق","تخضع هذه الشروط لأنظمة المملكة العربية السعودية.")+
+    sec("9. التواصل","للاستفسار: "+C.email+" أو واتساب "+C.wa+".")+"</div>";
+  return '<h2>سياسة الخصوصية</h2><div class="doc"><p class="meta">آخر تحديث: '+C.upd+'</p>'+
+    sec("البيانات التي نجمعها","الإيميل وكلمة المرور (تُحفظ مشفرة)، والاسم أو اسم المحل، ورقم الجوال، والمدينة، ورقم السجل التجاري للتجار، ومحتوى إعلاناتك وصورها، ومفضلتك، وبلاغاتك، وسجل العمولات.")+
+    sec("كيف نستخدمها","لتشغيل حسابك وعرض إعلاناتك، وللتواصل بين البائع والمشتري، ولمراجعة السجلات التجارية والتحويلات البنكية، ولمعالجة البلاغات ومنع الاحتيال. لا نبيع بياناتك لأي جهة.")+
+    sec("ما يظهر للآخرين","اسمك أو اسم محلك ومدينتك ونوع حسابك وشارة التوثيق، ورقم جوال التواصل الذي تكتبه في الإعلان. رقم السجل التجاري وإيميلك لا يظهران للمستخدمين.")+
+    sec("مزودو الخدمة","نستخدم Supabase لتخزين الحسابات والبيانات والصور وتسجيل الدخول، وGitHub Pages لاستضافة الموقع، وخطوط Google Fonts لعرض الخط. تعالج هذه الجهات البيانات حسب سياساتها.")+
+    sec("الحماية","تنتقل البيانات عبر اتصال مشفر، وتُحمى الجداول بصلاحيات تمنع أي مستخدم من الوصول إلى بيانات غيره. ومع ذلك لا توجد حماية مطلقة على الإنترنت.")+
+    sec("التخزين في المتصفح","يحفظ المتصفح جلسة تسجيل الدخول فقط لإبقائك مسجلاً، ولا نستخدم ملفات تتبع إعلانية.")+
+    sec("حقوقك","تقدر تعدّل بياناتك، وتقدر تحذف حسابك وكل بياناتك وإعلاناتك وصورك نهائياً من صفحة «حسابي» ثم «حذف حسابي». وتقدر تطلب نسخة من بياناتك بمراسلتنا.")+
+    sec("الأطفال","الخدمة غير موجهة لمن هم دون 18 سنة.")+
+    sec("التواصل","المسؤول عن البيانات: "+C.owner+" — "+C.email+" — واتساب "+C.wa+".")+"</div>";
+}
+function delAsk(){
+  if(!S.user)return;
+  if(S.comms.some(function(c){return c.status!=="paid"}))return toast("سدّد العمولات المستحقة أو المعلّقة أول، ثم احذف حسابك");
+  $("#sheet").innerHTML='<h3>حذف الحساب نهائياً</h3><p>سيُحذف حسابك وكل إعلاناتك وصورك ومفضلتك. لا يمكن التراجع عن هذا الإجراء.</p><div class="row"><button class="btn" data-act="delacct" style="background:#C0392B;color:#fff">نعم، احذف حسابي</button><button class="btn ghost" data-act="close">إلغاء</button></div>';
+  $("#bg").className="bg on";
+}
+async function delAcct(){
+  try{var l=await sb.storage.from("ad-images").list(S.user.id,{limit:1000});if(l.data&&l.data.length)await sb.storage.from("ad-images").remove(l.data.map(function(f){return S.user.id+"/"+f.name}))}catch(e){}
+  var r=await sb.rpc("delete_my_account");
+  $("#bg").className="bg";
+  if(r.error)return toast("تعذر الحذف: "+msg(r.error));
+  await sb.auth.signOut();S.user=null;S.prof=null;S.favs={};S.mine=[];S.comms=[];S.mode="login";S.tab="home";await loadAds();toast("تم حذف حسابك وبياناتك");
+}
+/* ====== لوحة الإدارة ====== */
+async function loadAdmin(){
+  if(!S.prof||!S.prof.is_admin)return;
+  var c=await sb.from("commissions").select("*").eq("status","transfer_sent").order("created_at");
+  var m=await sb.from("profiles").select("*").eq("account_type","merchant").eq("cr_status","pending");
+  var r=await sb.from("reports").select("*").order("created_at",{ascending:false}).limit(30);
+  var A={tx:c.data||[],cr:m.data||[],rp:r.data||[],pf:{},ads:{}};
+  var uids=A.tx.map(function(x){return x.user_id}).filter(function(v,i,a){return a.indexOf(v)===i});
+  if(uids.length){var p=await sb.from("profiles").select("id,name,store_name,phone").in("id",uids);(p.data||[]).forEach(function(x){A.pf[x.id]=x})}
+  var aids=A.tx.map(function(x){return x.ad_id}).concat(A.rp.map(function(x){return x.ad_id})).filter(function(v,i,a){return a.indexOf(v)===i});
+  if(aids.length){var a=await sb.from("ads").select("id,title,status").in("id",aids);(a.data||[]).forEach(function(x){A.ads[x.id]=x})}
+  S.adm=A;
+}
+function adminView(){
+  if(!S.prof||!S.prof.is_admin)return '<p class="empty">هذي الصفحة للإدارة فقط.</p>';
+  var A=S.adm||{tx:[],cr:[],rp:[],pf:{},ads:{}};
+  var h='<h2>تحويلات بانتظار التأكيد ('+A.tx.length+')</h2>';
+  h+=A.tx.length?'<div class="list">'+A.tx.map(function(c){var p=A.pf[c.user_id]||{},a=A.ads[c.ad_id]||{};
+    return '<div class="box" style="margin:0"><b>'+fmt(c.amount)+'</b> <span class="meta" dir="ltr">'+esc(c.reference||"")+'</span><p class="meta" style="margin:4px 0">'+esc(p.store_name||p.name||"")+" · "+esc(p.phone||"")+"<br>"+esc(a.title||"إعلان #"+c.ad_id)+'</p><div class="row"><button class="btn" data-adm="paid" data-id="'+c.id+'">وصل التحويل</button><button class="btn ghost" data-adm="due" data-id="'+c.id+'">لم يصل</button></div></div>'}).join("")+"</div>":'<p class="empty">ما فيه تحويلات معلّقة.</p>';
+  h+='<h2>سجلات تجارية قيد التوثيق ('+A.cr.length+')</h2>';
+  h+=A.cr.length?'<div class="list">'+A.cr.map(function(p){
+    return '<div class="box" style="margin:0"><b>'+esc(p.store_name||"")+'</b><p class="meta" style="margin:4px 0">السجل: <b dir="ltr">'+esc(p.cr_number||"")+"</b><br>"+esc(p.phone||"")+" · "+esc(p.city||"")+'</p><div class="row"><button class="btn" data-adm="cr-verified" data-id="'+p.id+'">توثيق</button><button class="btn ghost" data-adm="cr-rejected" data-id="'+p.id+'">رفض</button></div></div>'}).join("")+"</div>":'<p class="empty">ما فيه سجلات تنتظر المراجعة.</p>';
+  h+='<h2>بلاغات ('+A.rp.length+')</h2>';
+  h+=A.rp.length?'<div class="list">'+A.rp.map(function(r){var a=A.ads[r.ad_id]||{};
+    return '<div class="box" style="margin:0"><b>'+esc(a.title||"إعلان #"+r.ad_id)+'</b> <span class="badge">'+esc(r.reason||"")+'</span><div class="row"><button class="btn" data-adm="hide" data-id="'+r.ad_id+'">إخفاء الإعلان</button><button class="btn ghost" data-adm="dismiss" data-rid="'+r.id+'">تجاهل البلاغ</button></div></div>'}).join("")+"</div>":'<p class="empty">ما فيه بلاغات.</p>';
+  return h;
+}
+async function admAct(d){
+  var a=d.adm,r;
+  if(a==="paid"||a==="due")r=await sb.from("commissions").update({status:a}).eq("id",d.id);
+  else if(a==="cr-verified"||a==="cr-rejected")r=await sb.rpc("admin_set_cr_status",{uid:d.id,s:a.slice(3)});
+  else if(a==="hide"){r=await sb.from("ads").update({status:"hidden"}).eq("id",d.id);if(!r.error)await sb.from("reports").delete().eq("ad_id",d.id)}
+  else if(a==="dismiss")r=await sb.from("reports").delete().eq("id",d.rid);
+  if(r&&r.error)return toast("تعذر التنفيذ: "+msg(r.error));
+  toast("تم");await loadAdmin();render();
+}
+function render(){
+  $("#sb").style.display=S.tab==="home"?"flex":"none";$("#sb2").style.display=S.tab==="home"?"flex":"none";
+  $("#navAdmin").style.display=S.prof&&S.prof.is_admin?"":"none";
+  $("#view").innerHTML=S.tab==="home"?home():S.tab==="favs"?favsView():S.tab==="acct"?acct():S.tab==="admin"?adminView():S.tab==="terms"||S.tab==="privacy"||S.tab==="contact"?docView(S.tab):post();
+  document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-current",b.dataset.go===S.tab?"page":"false")});
+  var a=$("#af");if(a)a.onsubmit=function(e){e.preventDefault();authSubmit(a)};
+  var f=$("#pf");if(f){f.onsubmit=function(e){e.preventDefault();submitAd(f)};drawThumbs();$("#file").onchange=function(e){addPics(e.target)}}
+}
+async function go(t){S.tab=t;if(history.replaceState)history.replaceState(null,"",["terms","privacy","contact"].indexOf(t)>-1?"#"+t:location.pathname+location.search);render();window.scrollTo(0,0);if(t==="favs"){await loadFavAds();render()}if(t==="acct"&&S.user){await loadAcct();render()}if(t==="admin"){await loadAdmin();render()}}
+
+/* ====== الإجراءات ====== */
+async function authSubmit(f){
+  var d=new FormData(f),su=S.mode==="signup",email=String(d.get("email")).trim(),pw=String(d.get("pw")),r,btn=f.querySelector("button[type=submit]");btn.disabled=true;
+  if(su){r=await sb.auth.signUp({email:email,password:pw,options:{data:{account_type:S.type,name:d.get("name")||null,store_name:d.get("store")||null,cr_number:d.get("cr")||null,phone:d.get("ph"),city:d.get("city")}}});
+    if(r.error){btn.disabled=false;return toast("تعذر إنشاء الحساب: "+msg(r.error))}
+    if(!r.data.session){S.mode="login";render();return toast("وصلك إيميل تأكيد. افتحه ثم سجّل دخولك")}}
+  else{r=await sb.auth.signInWithPassword({email:email,password:pw});if(r.error){btn.disabled=false;return toast("الإيميل أو كلمة المرور غير صحيحة")}}
+  await loadUser();await loadAcct();toast("أهلاً فيك في وفر");render();
+}
+function addPics(inp){
+  var fs=Array.prototype.slice.call(inp.files,0,5-S.pics.length);
+  fs.forEach(function(file){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){if(b&&S.pics.length<5){S.pics.push({blob:b,url:URL.createObjectURL(b)});drawThumbs()}},"image/jpeg",.8)};im.onerror=function(){toast("تعذر قراءة الصورة")};im.src=r.result};r.readAsDataURL(file)});
+  inp.value="";
+}
+function drawThumbs(){var t=$("#thumbs");if(!t)return;t.innerHTML=S.pics.map(function(p,i){return '<div class="th"><img src="'+p.url+'" alt=""><button type="button" data-rm="'+i+'" aria-label="حذف">×</button></div>'}).join("")+(S.pics.length<5?'<button type="button" class="add" data-pick="1">+<br>أضف صورة</button>':"")}
+async function submitAd(f){
+  var d=new FormData(f),btn=f.querySelector("button[type=submit]");btn.disabled=true;btn.textContent="جاري النشر…";
+  try{var urls=[];
+    for(var i=0;i<S.pics.length;i++){var path=S.user.id+"/"+Date.now()+"-"+i+".jpg",u=await sb.storage.from("ad-images").upload(path,S.pics[i].blob,{contentType:"image/jpeg"});if(u.error)throw u.error;urls.push(sb.storage.from("ad-images").getPublicUrl(path).data.publicUrl)}
+    var r=await sb.from("ads").insert({user_id:S.user.id,title:String(d.get("t")).trim(),description:d.get("d"),price:+d.get("p")||0,category:d.get("c"),city:d.get("city"),contact_phone:d.get("ph")||null,images:urls});
+    if(r.error)throw r.error;
+    S.pics=[];S.tab="home";S.cat="all";S.q="";S.city="كل المدن";S.sort="new";S.pmin="";S.pmax="";$("#q").value="";$("#city").value="كل المدن";$("#sort").value="new";$("#pmin").value="";$("#pmax").value="";toast("تم نشر الإعلان");await loadAds();window.scrollTo(0,0);
+  }catch(e){toast("تعذر النشر: "+msg(e));btn.disabled=false;btn.textContent="انشر الإعلان"}
+}
+async function toggleFav(id){
+  if(!S.user){toast("سجّل دخولك أول");return go("acct")}
+  if(S.favs[id]){var r=await sb.from("favorites").delete().eq("ad_id",id).eq("user_id",S.user.id);if(!r.error)delete S.favs[id]}
+  else{var r2=await sb.from("favorites").insert({user_id:S.user.id,ad_id:id});if(!r2.error)S.favs[id]=1}
+  if(S.tab==="favs")await loadFavAds();render();
+}
+function wa(p){p=String(p).replace(/\D/g,"");if(p.indexOf("05")===0)p="966"+p.slice(1);return "https://wa.me/"+p}
+function openAd(id){
+  var a=S.byId[id];if(!a)return;S.cur=a.id;
+  var s=S.sel[a.user_id]||{},own=S.user&&a.user_id===S.user.id,im=a.images&&a.images.length;
+  $("#sheet").innerHTML=(im?'<div class="gal">'+a.images.map(function(p){return '<img src="'+esc(p)+'" alt="">'}).join("")+"</div>":'<div class="big">'+ico(a.category)+"</div>")+
+  "<h3>"+esc(a.title)+'</h3><div class="price">'+fmt(a.price)+'</div><div class="meta">'+esc(a.city)+" · "+catName(a.category)+"</div><p>"+esc(a.description||"")+"</p>"+
+  '<div class="box"><b>'+esc(s.display_name||"معلن")+"</b> "+(s.account_type==="merchant"?'<span class="badge">تاجر'+(s.cr_status==="verified"?" موثق ✓":"")+"</span>":'<span class="meta">فرد</span>')+"</div>"+
+  (own&&a.status==="active"?'<div class="fee" style="margin:12px 0 0">إذا بعت المنتج، اضغط «تم البيع» وتُحتسب عمولة 1% = '+fmt(Math.round(a.price)/100)+'<button class="btn" data-act="sold" style="margin-top:8px;width:100%">تم البيع</button></div>':"")+
+  (a.status==="sold"?'<div class="fee" style="margin:12px 0 0">تم بيع هذا الإعلان.</div>':"")+
+  (a.contact_phone&&!own?'<div class="row"><a class="btn" href="tel:'+esc(a.contact_phone)+'">اتصال</a><a class="btn wa" href="'+wa(a.contact_phone)+'" target="_blank" rel="noopener">واتساب</a></div>':"")+
+  (!own?'<div class="row"><select id="rsn" class="btn ghost" style="flex:2"><option>احتيال</option><option>مخالف للأنظمة</option><option>إعلان مكرر</option></select><button class="btn ghost" data-act="report">إبلاغ</button></div>':"")+
+  '<div class="row"><button class="btn ghost" data-act="close">إغلاق</button></div>';
+  $("#bg").className="bg on";
+}
+async function markSold(){
+  var a=S.byId[S.cur];if(!a)return;
+  var r=await sb.from("ads").update({status:"sold"}).eq("id",a.id).eq("user_id",S.user.id);
+  if(r.error)return toast("تعذر التحديث: "+msg(r.error));
+  a.status="sold";$("#bg").className="bg";await loadAcct();await loadAds();toast("مبروك البيع! العمولة المستحقة "+fmt(Math.round(a.price)/100));
+}
+async function report(){
+  if(!S.user){toast("سجّل دخولك عشان تبلّغ");return}
+  var r=await sb.from("reports").insert({ad_id:S.cur,reporter_id:S.user.id,reason:$("#rsn").value});
+  toast(r.error?"تعذر الإرسال: "+msg(r.error):"وصلنا بلاغك وبنراجع الإعلان");
+}
+function payOpen(){
+  var l=S.comms.filter(function(c){return c.status==="due"}),due=l.reduce(function(s,c){return s+Number(c.amount)},0),ref="WFR-"+l.map(function(c){return c.ad_id}).join("-");
+  $("#sheet").innerHTML='<h3>دفع العمولة بالتحويل البنكي</h3><div class="price">'+fmt(due)+'</div><div class="box" style="line-height:2">اسم المستفيد: '+esc(CFG.owner)+"<br>البنك: "+esc(CFG.bank)+'<br>الآيبان: <b dir="ltr">'+esc(CFG.iban)+'</b><br>اكتب في ملاحظة التحويل: <b dir="ltr">'+esc(ref)+'</b></div><p class="meta">حوّل المبلغ من تطبيق بنكك ثم اضغط «حوّلت المبلغ». نراجع التحويل ونؤكده خلال 24 ساعة.</p><div class="row"><button class="btn" data-act="paid" data-ref="'+esc(ref)+'">حوّلت المبلغ</button><button class="btn ghost" data-act="close">إلغاء</button></div>';
+  $("#bg").className="bg on";
+}
+async function paid(ref){
+  var r=await sb.from("commissions").update({status:"transfer_sent",reference:ref}).eq("user_id",S.user.id).eq("status","due");
+  $("#bg").className="bg";if(r.error)return toast("تعذر الإرسال: "+msg(r.error));
+  await loadAcct();render();toast("وصلنا إشعار التحويل، وبنأكده خلال 24 ساعة");
+}
+
+/* ====== الأحداث ====== */
+document.addEventListener("click",async function(e){
+  var t=e.target.closest("button,.bg");if(!t)return;var d=t.dataset;
+  if(d.go)go(d.go);
+  else if(d.cat){S.cat=d.cat;await loadAds()}
+  else if(d.fav)toggleFav(d.fav);
+  else if(d.open)openAd(d.open);
+  else if(d.type){S.type=d.type;render()}
+  else if(d.mode){S.mode=d.mode;render()}
+  else if(d.pick)$("#file").click();
+  else if(d.rm){S.pics.splice(+d.rm,1);drawThumbs()}
+  else if(d.pay)payOpen();
+  else if(d.adm)admAct(d);
+  else if(d.delask)delAsk();
+  else if(d.act==="delacct")delAcct();
+  else if(d.out){await sb.auth.signOut();S.user=null;S.prof=null;S.favs={};S.mine=[];S.comms=[];S.mode="login";render();toast("تم تسجيل الخروج")}
+  else if(d.act==="close")$("#bg").className="bg";
+  else if(d.act==="sold")markSold();
+  else if(d.act==="report")report();
+  else if(d.act==="paid")paid(d.ref);
+  else if(t.id==="bg"&&e.target===t)$("#bg").className="bg";
+});
+var qt;$("#q").addEventListener("input",function(e){S.q=e.target.value.trim();clearTimeout(qt);qt=setTimeout(loadAds,300)});
+$("#city").innerHTML=opts(CITIES);$("#city").addEventListener("change",function(e){S.city=e.target.value;loadAds()});
+$("#sort").addEventListener("change",function(e){S.sort=e.target.value;loadAds()});
+var pt;function pf(){clearTimeout(pt);pt=setTimeout(function(){S.pmin=$("#pmin").value;S.pmax=$("#pmax").value;loadAds()},400)}
+$("#pmin").addEventListener("input",pf);$("#pmax").addEventListener("input",pf);
+function hashTab(){var h=location.hash.replace("#","");if(["terms","privacy","contact"].indexOf(h)>-1){S.tab=h;return true}return false}
+window.addEventListener("hashchange",function(){if(hashTab())render()});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+(async function(){hashTab();render();await loadUser();await loadAds()})();
+</script>
+</body>
+</html>
